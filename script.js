@@ -1,19 +1,24 @@
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
-  const toggle = document.querySelector('.theme-toggle');
+  const themeSelect = document.querySelector('.theme-select');
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.side-nav');
-  const themeNames = ['system', 'light', 'dark'];
-  let theme = (() => { try { return localStorage.getItem('portfolio-theme') || 'system'; } catch { return 'system'; } })();
+  const allowedThemes = ['system', 'light', 'dark'];
+  let theme = (() => {
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme') || 'system';
+      return allowedThemes.includes(savedTheme) ? savedTheme : 'system';
+    } catch { return 'system'; }
+  })();
   const paintTheme = () => {
     if (theme === 'system') delete root.dataset.theme;
     else root.dataset.theme = theme;
-    if (toggle) toggle.querySelector('span').textContent = theme[0].toUpperCase() + theme.slice(1);
+    if (themeSelect) themeSelect.value = theme;
   };
   paintTheme();
-  toggle?.addEventListener('click', () => {
-    theme = themeNames[(themeNames.indexOf(theme) + 1) % themeNames.length];
+  themeSelect?.addEventListener('change', () => {
+    theme = allowedThemes.includes(themeSelect.value) ? themeSelect.value : 'system';
     paintTheme();
     try { if (theme === 'system') localStorage.removeItem('portfolio-theme'); else localStorage.setItem('portfolio-theme', theme); } catch {}
   });
