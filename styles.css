@@ -255,7 +255,7 @@ code { font-family: var(--mono); font-size: .88em; color: var(--ink); }
   .certification-row { grid-template-columns: 32px minmax(0, 1fr); gap: 11px; padding: 20px 0; }
   .credential-mark { width: 30px; height: 30px; font-size: 8px; }
   .credential-badge { width: 30px; height: 38px; }
-  .credential-footer { grid-column: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0 0; }
+  .credential-footer { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-start; gap: 6px 10px; padding: 3px 0 0; }
   .credential-footer time, .credential-footer a { font-size: 9px; }
   .stack-items { grid-template-columns: 1fr; gap: 13px; }
   .stack-inline { gap: 8px 14px; }
