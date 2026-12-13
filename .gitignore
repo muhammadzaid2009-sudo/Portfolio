@@ -1,5 +1,7 @@
 # Portfolio brief contains private planning notes and is not part of the site.
 /portfolio.md
+/improve.md
+/TODO-FOR-OWNER.md
 
 # Secrets and local environment files
 .env
