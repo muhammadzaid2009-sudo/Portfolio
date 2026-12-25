@@ -626,3 +626,80 @@ html { background: var(--paper); }
     overflow-y: auto;
   }
 }
+
+/* Reading layout and reusable spacing */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --reading-width: 68ch;
+  --focus-ring: var(--cobalt);
+}
+:where(a, button, summary):focus-visible { outline-color: var(--focus-ring); }
+.hero { min-height: clamp(480px, 65vh, 660px); }
+.hero-summary { max-width: 46ch; }
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, .6fr);
+  gap: clamp(32px, 7vw, 96px);
+  align-items: start;
+}
+.about-bio {
+  max-width: var(--reading-width);
+  margin: 0;
+  color: var(--steel);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.8;
+}
+.learning-profiles { border-top: 1px solid var(--line-strong); }
+.learning-profiles .section-index { margin: var(--space-2) 0 var(--space-1); }
+.learning-profiles a {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.learning-profiles a > span { color: var(--steel); font-size: 14px; }
+.progress-project {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.progress-project h3 {
+  margin: var(--space-1) 0;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+.progress-project p { max-width: var(--reading-width); margin: 0; color: var(--steel); }
+.progress-project .project-next { margin-top: var(--space-1); font-size: 14px; }
+@media (min-width: 768px) and (max-width: 1000px) {
+  html.js .menu-toggle { display: block; margin-left: auto; border-radius: 10px; }
+  html.js .top-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+    margin: 0;
+    padding: 12px 6vw 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  html.js .top-nav:not(.is-open) { display: none; }
+  html.js .top-nav a { padding: 12px 0; }
+  html.js .top-nav a[aria-current="location"]::after { bottom: 4px; right: auto; width: 24px; }
+  html:not(.js) .topbar-inner { flex-wrap: wrap; padding-block: 12px; }
+  html:not(.js) .top-nav { flex-wrap: wrap; margin-left: 0; }
+}
+@media (max-width: 767px) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .hero { min-height: 0; }
+  .progress-project { padding: var(--space-2); }
+}

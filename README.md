@@ -45,7 +45,7 @@
 
 ## Overview
 
-This repository contains the source of my personal portfolio: a single-page, evidence-first site that presents my work as a **first-year computer science student specializing in cybersecurity**.
+This repository contains the source of my personal portfolio: a single-page, evidence-first site that presents my work as a **second-year computer science student specializing in cybersecurity**.
 
 The site is built around one idea: *I break things in labs so I can learn to detect and defend them in the real world.* Every section is written to show **method and evidence** (what I did, what I found, what I learned) rather than a list of buzzwords.
 
@@ -104,19 +104,20 @@ A calm, editorial look built to feel professional rather than flashy. The conten
 
 ## Tech Stack
 
-> This is a **static, dependency-light** site. No server, no database, no build pipeline required to run it.
+> The portfolio builds to static files using Vite. React and Base UI power the interactive controls. No application server or database is required in production.
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
 | **Markup** | HTML5 (semantic) | Document structure, landmarks, anchors |
 | **Styling** | CSS3 | Layout, theming, responsive design |
-| **Behavior** | Vanilla JavaScript | Lightweight interactivity |
+| **Controls** | React + Base UI | Navigation, theme toggle, and copy action |
+| **Build** | Vite | Development server and static production output |
 | **Graphics** | Inline SVG | Home lab diagram, Open Graph card |
 | **Hosting** | Vercel | Primary production deployment |
-| **Mirror** | GitHub Pages | Canonical URL target |
+| **Mirror** | GitHub Pages | Optional deployment of the built output |
 | **Version control** | Git & GitHub | Source and history |
 
-<!-- VERIFY: confirm whether any JS is used and whether any CSS framework or font library is loaded. Update the table above if so. -->
+
 
 ---
 
@@ -166,54 +167,27 @@ Portfolio/
 
 ## Getting Started
 
-### Prerequisites
-
-- A modern browser
-- *(Optional)* Python 3 or Node.js for a local static server
-
-### Run locally
+Use Node.js 22.12 or newer and npm.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/muhammadzaid2009-sudo/Portfolio.git
-cd Portfolio
-
-# 2a. Open directly
-#     Double-click index.html
-
-# 2b. Or serve it (recommended, so root-relative asset paths behave like production)
-python -m http.server 8000
-# then visit http://localhost:8000
+npm ci
+npm run dev
 ```
 
-### Customize
+Open the local URL printed by Vite. To check the production output
 
-| To change | Edit |
-|-----------|------|
-| Bio, headline, tracks | `index.html` → Hero and `01 / Now` |
-| Projects | `index.html` → `03 / Selected work` |
-| Certifications | `index.html` → `06 / Certifications` and `assets/` |
-| Meta tags / social card | `<head>` in `index.html` and `assets/og-card.svg` |
+```bash
+npm run build
+npm run preview
+```
 
----
+The page content lives in `index.html`. Base UI controls are in `src/main.jsx`, their styles are in `src/base-ui.css`, and shared page styles are in `styles.css`. The small `script.js` handles video fallback behavior.
 
 ## Deployment
 
-The site is a static bundle, so it deploys anywhere.
+Vercel can detect Vite. Use `npm run build` as the build command and `dist` as the output directory. Existing response headers remain in `vercel.json`.
 
-**Vercel (production)**
-
-1. Import the repository in Vercel
-2. Framework preset: **Other**, with no build command and the root directory as output
-3. Every push to `main` redeploys automatically
-
-**GitHub Pages (mirror / canonical)**
-
-1. Repo → **Settings → Pages**
-2. Source: `main` branch, `/ (root)`
-3. Live at `https://muhammadzaid2009-sudo.github.io/Portfolio/`
-
----
+For GitHub Pages, publish the contents of `dist` after building. The Vite base is relative to support subdirectory hosting. A Pages build workflow is not included.
 
 ## SEO & Social Sharing
 

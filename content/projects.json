@@ -1,5 +1,16 @@
 [
   {
+    "title": "Authentication log analyzer",
+    "type": "Python",
+    "summary": "Reads an authentication log, counts successful and failed logins, and prints matching events.",
+    "problem": "Summarize authentication events from a log file.",
+    "technologies": ["Python"],
+    "repository": "",
+    "live": "",
+    "status": "In progress",
+    "sample": "Per-address failure counts, address validation, and time-window summaries are planned."
+  },
+  {
     "title": "Write-Ups",
     "type": "Documentation",
     "summary": "A practical learning journal for CTF walkthroughs and security lab notes, documenting approaches, findings, and lessons beyond the final result.",

@@ -1,6 +1,6 @@
 {
     "name":  "Muhammad Zaid",
-    "role":  "First-year computer science student, cybersecurity focus",
+    "role":  "Second-year computer science student, cybersecurity focus",
     "position":  "SOC L1 Intern",
     "employer":  "DeepAegis",
     "country":  "Pakistan",
@@ -14,6 +14,7 @@
                 },
     "socials":  {
                     "github":  "https://github.com/muhammadzaid2009-sudo",
+                    "hackthebox":  "https://profile.hackthebox.com/profile/019defa4-f02e-7196-95ff-23ee5da08101?utm_medium=copy_url",
                     "tryhackme":  "https://tryhackme.com/p/muhammadzaid2009",
                     "medium":  "https://medium.com/@muhammadzaid2009",
                     "gitbook":  "https://muhammad-zaid.gitbook.io/muhammad-zaid-ctf-docs/",
@@ -26,8 +27,8 @@
                               "LetsDefend SOC Fundamentals course"
                           ],
     "tryHackMeProgress":  {
-                              "completedLabs":  "250+",
-                              "streakDays":  "140+",
+                              "completedLabs":  "350+",
+                              "streakDays":  "170+",
                               "rank":  "Top 1%"
                           },
     "nearTermGoals":  [
