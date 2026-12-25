@@ -1,0 +1,142 @@
+/* Editorial redesign foundation
+   Loaded after styles.css so the existing layout and interactions remain intact.
+   Keep this file focused on design tokens and progressive visual refinements.
+*/
+:root {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --panel: #fffefa;
+  --ink: #202a32;
+  --steel: #66727a;
+  --cobalt: #315d86;
+  --amber: #805c22;
+  --amber-bg: #f4ead5;
+  --line: #dfded7;
+  --line-strong: #c8c8bf;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --measure: 68ch;
+  --content-gutter: clamp(22px, 5.5vw, 84px);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171c20;
+  --panel: #20272c;
+  --ink: #edf0ed;
+  --steel: #aab4b8;
+  --cobalt: #a8c5df;
+  --amber: #f0c879;
+  --amber-bg: #443824;
+  --line: #343d42;
+  --line-strong: #4a565d;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: .002em;
+}
+::selection { background: var(--cobalt); color: #fff; }
+.topbar {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom-color: var(--line);
+}
+.topbar-inner {
+  max-width: 1440px;
+  min-height: 76px;
+  padding-inline: var(--content-gutter);
+}
+.wordmark {
+  font-size: 25px;
+  letter-spacing: -.1em;
+}
+.top-nav { gap: clamp(15px, 2vw, 30px); }
+.top-nav a {
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+.hero {
+  min-height: min(760px, calc(100svh - 76px));
+  padding: clamp(64px, 8vw, 112px) var(--content-gutter) 72px;
+  gap: clamp(36px, 6vw, 92px);
+}
+.eyebrow, .section-index {
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+h1 {
+  max-width: 11ch;
+  font-size: clamp(48px, 6.5vw, 88px);
+  line-height: .98;
+  letter-spacing: -.078em;
+}
+h1 em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.065em;
+}
+.hero-summary { max-width: 36ch; line-height: 1.45; }
+.hero-bio { max-width: 60ch; font-size: 14px; }
+.button {
+  min-height: 46px;
+  padding: 11px 17px;
+  border-radius: 3px;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.button:hover { transform: translateY(-1px); }
+.alert-panel {
+  border-radius: 5px;
+  box-shadow: 0 18px 45px rgb(25 35 42 / 8%);
+}
+.section {
+  padding: clamp(64px, 7.5vw, 104px) var(--content-gutter);
+  scroll-margin-top: 88px;
+}
+h2 {
+  max-width: 17ch;
+  font-size: clamp(32px, 4vw, 50px);
+  letter-spacing: -.065em;
+}
+.section-intro { max-width: 62ch; }
+.experience-section { background: color-mix(in srgb, var(--panel) 58%, var(--paper)); }
+.project-feature { padding-block: 32px; }
+.project-main h3 { font-size: clamp(22px, 2.4vw, 29px); }
+.project-aside { border-color: var(--line); }
+.contact-layout { gap: clamp(32px, 7vw, 100px); }
+.site-footer {
+  padding-inline: var(--content-gutter);
+}
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 4px;
+}
+@media (max-width: 980px) {
+  .hero {
+    min-height: auto;
+    padding-block: 76px 88px;
+  }
+  .top-nav { gap: 16px; }
+}
+@media (max-width: 767px) {
+  .topbar-inner { min-height: 64px; padding-inline: 20px; }
+  .top-nav { padding-inline: 20px; }
+  .hero {
+    padding: 58px 22px 70px;
+    gap: 34px;
+  }
+  h1 { max-width: 12ch; font-size: clamp(46px, 12vw, 66px); }
+  .hero-summary { font-size: 18px; }
+  .section { padding: 64px 22px; scroll-margin-top: 72px; }
+  .project-feature { gap: 12px; }
+  .site-footer { padding-inline: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
